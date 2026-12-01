@@ -1,5 +1,6 @@
 # Original workspace folders: the standalone project lives at the repository root.
 /app/
+!/app/
 /research/
 /figures4papers/
 
@@ -49,6 +50,7 @@ credentials.json
 
 # Model weights, pose caches, videos and downloaded archives.
 *.pt
+!app/checkpoints/fallwatch_e1_itw_seed42.pt
 *.pth
 *.onnx
 *.npz

@@ -1,0 +1,1 @@
+"""FallWatch web application."""

@@ -1,0 +1,34 @@
+# Runtime-only settings used by the web app. No training or evaluation is launched.
+paths:
+  weights: research/data/model_weights
+pose:
+  detector_config: rtmdet_m_8xb32-300e_coco
+  detector_checkpoint: https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_m_8xb32-300e_coco/rtmdet_m_8xb32-300e_coco_20220719_112220-229f527c.pth
+  pose_config: rtmpose-m_8xb256-420e_aic-coco-256x192
+  pose_checkpoint: https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/rtmpose-m_simcc-aic-coco_pt-aic-coco_420e-256x192-63eb25f7_20230126.pth
+  detector_score_threshold: 0.3
+  batch: 32
+window:
+  fps: 25
+  frames: 64
+  joint_confidence: 0.1
+  coordinate_clip: 10.0
+model:
+  base_channels: 64
+  classifier_init_std: 0.01
+classifier:
+  name: E1-CTRGCN
+  variant: E1
+  protocol: itw
+  seed: 42
+  checkpoint: app/checkpoints/fallwatch_e1_itw_seed42.pt
+  checkpoint_sha256: 7d71ab5068aefa3f1323dec74daef93f7d0e2585492d942d15d28e45f82de988
+  # F1-maximising threshold derived from the saved source-validation predictions
+  # for E1 / itw / seed 42 (164 windows); no OF-ItW test labels are used here.
+  threshold: 0.7097270488739014
+  threshold_source: results/omnifall/runs/E1__itw__42/predictions.csv, role=val
+  window_frames: 64
+  window_stride: 8
+  fps: 25
+  max_interpolation_gap_s: 0.25
+  min_valid_pose_fraction: 0.5
